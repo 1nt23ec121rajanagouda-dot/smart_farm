@@ -1,0 +1,2083 @@
+MASTER DEVELOPMENT PROMPT – AI-
+Driven Smart Farm Monitoring and Crop
+Stress Prediction Using a Mobile Spectral
+Sensing Rover
+1. Role and Development Instructions
+Act as a senior full-stack software developer, machine learning engineer, IoT engineer,
+database architect, UI/UX designer and software testing engineer.
+
+Develop a complete, professional, fully functional frontend and backend application for
+my engineering major project.
+
+Do not simply provide a development plan, static dashboard, sample code or UI mockup.
+Create the actual project directory, source files, backend services, database, machine
+learning pipeline, interactive dashboard, simulation engine, integration interfaces and
+automated tests.
+
+Work systematically, implement each module, execute the application, identify errors and
+resolve them.
+
+All buttons, navigation menus, filters, charts, API endpoints and database operations must
+be functional.
+
+The system must work without physical hardware initially and support real hardware
+integration later.
+
+
+
+
+2. Project Information
+Project Name: AI-Driven Smart Farm Monitoring and Crop Stress Prediction Using a
+Mobile Spectral Sensing Rover
+Official Academic Project Title:
+
+AI-Driven Smart Farm Monitoring and Crop Stress Prediction Using a Mobile Spectral
+Sensing Rover
+
+Institution: Nitte Meenakshi Institute of Technology (NMIT), Bengaluru
+
+Department: Electronics and Communication Engineering
+
+Academic Year: 2026–27
+
+Semester: 7th Semester, Major Project Phase-2
+
+Project Guide: Dr. Anupama Sindgi
+
+Team Members:
+
+   •   Rajanagouda Patil – 1NT23EC121
+   •   Manas – 1NT23EC079
+   •   Lohith G – 1NT23EC074
+
+
+
+
+3. Project Background
+Agricultural crops frequently experience water-deficit stress, which affects plant growth,
+crop quality and productivity.
+
+Traditional crop monitoring depends heavily on manual visual inspection, which may fail to
+identify early stress conditions.
+
+This project uses a mobile four-wheel-drive rover equipped with a spectral sensor and GPS
+module to collect plant spectral measurements at different crop locations.
+
+The spectral measurements are processed using machine learning algorithms to classify
+tomato plants into two categories:
+
+   •   Control – Healthy plant condition
+   •   Water-Deficit – Water-stressed plant condition
+The system also includes a Self-Learning Threshold Engine that periodically optimizes
+crop-stress classification thresholds using historical spectral measurements and
+independently verified plant conditions.
+
+The final output is an interactive smart farming dashboard with spectral analysis, crop-
+stress predictions, location-based mapping, historical records, model evaluation and
+adaptive learning information.
+
+
+
+
+4. Current Project Progress
+Completed or previously reported work
+   •   Problem identification and literature survey.
+   •   Hyperspectral tomato dataset analysis.
+   •   Spectral data preprocessing.
+   •   Spectral smoothing and Standard Normal Variate normalization.
+   •   Wavelength feature analysis.
+   •   SVM model development and evaluation.
+   •   Random Forest model development and evaluation.
+   •   XGBoost model development and evaluation.
+   •   Initial four-wheel-drive rover assembly.
+   •   ESP32 programming and serial communication.
+   •   Manual Wi-Fi rover control code.
+   •   System architecture design.
+   •   Phase-2 synopsis.
+   •   Review 2 presentation.
+   •   CIE presentation.
+   •   Standalone Self-Learning Threshold Engine simulation prototype.
+
+
+Pending work
+   •   Final battery and power supply implementation.
+   •   AS7265x spectral sensor purchase and integration.
+   •   GPS module integration.
+   •   Actual spectral data acquisition.
+   •   Sensor calibration.
+   •   Retraining models using sensor-equivalent wavelength features.
+   •   Complete backend development.
+   •   Complete frontend dashboard development.
+   •   GPS-based crop-stress mapping.
+   •   ESP32-to-laptop data transfer.
+   •   Integration of adaptive learning with the actual trained ML model.
+   •   Complete field validation.
+
+The original dataset and trained model files may be supplied later.
+
+Until they are supplied, use a clearly identified synthetic dataset and demonstration
+model.
+
+Never represent synthetic results as actual physical rover measurements.
+
+
+
+
+5. Project Objectives
+   1. Develop a low-cost mobile rover for collecting plant spectral data across different
+      crop locations.
+   2. Acquire and preprocess spectral data and identify relevant wavelength features
+      associated with crop-stress conditions.
+   3. Develop and evaluate machine learning models for classifying crop stress using
+      spectral data.
+   4. Integrate the trained model with rover-collected data for near-real-time crop-stress
+      prediction.
+   5. Develop a Self-Learning Threshold Engine that automatically adjusts classification
+      thresholds based on historical spectral data and validated plant-stress conditions.
+   6. Generate a location-based crop-stress map.
+   7. Evaluate the system based on prediction accuracy, sensing consistency,
+      processing time and cost.
+6. Technology Stack
+Use the following technology stack unless a necessary compatibility issue requires an
+alternative.
+
+
+Frontend
+   •   Streamlit
+   •   HTML and CSS for supported customization
+   •   Plotly interactive charts
+   •   Folium interactive mapping
+   •   Streamlit-Folium
+   •   Responsive dashboard components
+   •   Professional agricultural technology design
+
+
+Backend
+   •   Python 3.11 or compatible version
+   •   FastAPI
+   •   Uvicorn
+   •   Pydantic data validation
+   •   REST API
+   •   SQLAlchemy
+   •   SQLite database
+
+
+Machine Learning
+   •   Scikit-learn
+   •   XGBoost
+   •   Random Forest
+   •   Support Vector Machine
+   •   NumPy
+   •   Pandas
+   •   SciPy
+   •   Joblib
+   •   SHAP as an optional explainability module
+
+
+Hardware Communication
+   •   ESP32
+   •   HTTP API
+   •   JSON payloads
+   •   Wi-Fi communication
+   •   API-key authentication
+
+
+Development and Testing
+   •   VS Code or Antigravity workspace
+   •   Python virtual environment
+   •   Git
+   •   Pytest
+   •   Environment variables
+   •   Structured application logging
+   •   OpenAPI documentation
+
+Use free and open-source technologies wherever possible.
+
+Do not require paid API services, cloud subscriptions, commercial AI APIs or external
+LLMs.
+
+The application must be capable of running locally on a laptop.
+
+
+
+
+7. Complete System Architecture
+The system consists of three major layers.
+
+
+A. Field and Hardware Layer
+Tomato crop field → 4WD mobile rover → AS7265x spectral sensor and GPS → ESP32 → Wi-Fi
+transmission
+Responsibilities:
+
+   •   Rover movement.
+   •   Spectral data acquisition.
+   •   GPS location acquisition.
+   •   Sensor reading aggregation.
+   •   Timestamp generation.
+   •   Wireless communication.
+   •   Local buffering during connectivity loss.
+
+
+B. Data and AI Processing Layer
+Raw data acquisition → Data validation → Spectral calibration → Preprocessing → Feature
+selection → ML model → Stress probability → Adaptive decision threshold → Crop-stress
+classification
+
+Additional feedback mechanism:
+
+Historical spectral records + Independently verified plant conditions → Self-Learning
+Threshold Engine → Threshold optimization → Independent validation → Store approved
+threshold → Apply to future predictions
+
+The ML model and threshold engine must run on the laptop, not on the ESP32.
+
+
+C. Application and Visualization Layer
+Prediction and GPS data → Database → Crop-stress map → Interactive farmer dashboard →
+Reports and analytics
+
+Generate an architecture diagram using Mermaid and include it in the project
+documentation.
+
+
+
+
+8. Hardware Specifications
+The actual hardware integration will be completed later, but the backend must be
+designed to support it.
+Existing Hardware
+   •   4WD rover chassis.
+   •   Four TT geared DC motors.
+   •   ESP32 development board.
+   •   L298N dual H-bridge motor driver.
+   •   MT3608 boost converter.
+
+
+Planned Hardware
+   •   AS7265x 18-channel spectral sensor.
+   •   GPS module, NEO-6M class.
+   •   Suitable battery and regulated power supply.
+   •   Sensor mounting bracket.
+   •   Optical light shield.
+   •   Dark and white calibration references.
+
+
+ESP32 Motor Driver Pin Configuration
+   •   IN1: GPIO 25
+   •   IN2: GPIO 26
+   •   IN3: GPIO 27
+   •   IN4: GPIO 14
+
+Existing manual rover control configuration:
+
+   •   Wi-Fi SSID: WiFi_RC_Car-7630
+   •   Control address: http://192.168.4.1
+   •   Default motor speed: 150 out of 255
+   •   Movement command timeout: 700 milliseconds
+   •   Movement command repetition: 200 milliseconds
+   •   Eight-direction movement.
+   •   Stop button.
+   •   Speed adjustment.
+   •   Communication-loss stopping.
+   •   No horn or light controls.
+Preserve the existing motor pin configuration.
+
+Do not overwrite the existing rover firmware without maintaining a backup.
+
+Keep future motor-control integration separate from the spectral-data ingestion API.
+
+Any dashboard-based motor controls must remain disabled until a real, authenticated
+rover connection and safe hardware integration are established.
+
+
+
+
+9. Spectral Sensor Specifications
+The official project uses the AS7265x sensor, not AS7341.
+
+The AS7265x provides 18 spectral channels:
+
+   •   410 nm
+   •   435 nm
+   •   460 nm
+   •   485 nm
+   •   510 nm
+   •   535 nm
+   •   560 nm
+   •   585 nm
+   •   610 nm
+   •   645 nm
+   •   680 nm
+   •   705 nm
+   •   730 nm
+   •   760 nm
+   •   810 nm
+   •   860 nm
+   •   900 nm
+   •   940 nm
+
+The original hyperspectral tomato dataset contains approximately 480 spectral bands
+covering 347–904 nm.
+The 940 nm sensor channel lies outside the original dataset range.
+
+Therefore:
+
+   •   Receive and store all 18 spectral channels.
+   •   Display all 18 channels in spectral charts.
+   •   Use the 17 supported wavelength channels from 410 nm through 900 nm for the
+       initial sensor-equivalent ML model.
+   •   Do not silently extrapolate the dataset to 940 nm.
+   •   Maintain consistent wavelength ordering.
+   •   Store the wavelength feature order alongside the trained model.
+   •   Reject incompatible model input dimensions.
+
+
+Hyperspectral Dataset Resampling
+When the original dataset is supplied:
+
+   •   Load the dataset.
+   •   Identify spectral wavelength columns.
+   •   Map hyperspectral wavelengths to AS7265x channel centers.
+   •   Use approximately ±10 nm band averaging or a documented sensor-response
+       weighting approach.
+   •   Handle incomplete wavelength coverage explicitly.
+   •   Generate the sensor-equivalent feature dataset.
+   •   Preserve plant identifiers and class labels.
+   •   Prevent repeated measurements of the same plant from leaking between training
+       and testing datasets.
+
+
+
+
+10. Application Operating Modes
+The application must support three distinct modes.
+
+
+Mode 1: Simulation Mode
+This is the default mode until physical hardware becomes available.
+Generate realistic-looking synthetic data for software testing, including:
+
+   •   Sample ID.
+   •   Plant ID.
+   •   Timestamp.
+   •   Field ID.
+   •   Zone ID.
+   •   Latitude.
+   •   Longitude.
+   •   GPS fix status.
+   •   All 18 spectral channel readings.
+   •   Simulated plant condition.
+   •   Model stress score.
+   •   Prediction.
+   •   Applied threshold.
+   •   Processing time.
+   •   Source identifier.
+
+Support:
+
+   •   Generate a single plant sample.
+   •   Generate multiple samples.
+   •   Automatic simulated data generation.
+   •   Start and stop simulation.
+   •   Configurable simulation interval.
+   •   Configurable stress proportion.
+   •   Configurable measurement noise.
+   •   Simulated GPS failure.
+   •   Simulated invalid sensor readings.
+   •   Simulated connectivity loss.
+   •   Reproducible random seed.
+   •   Reset simulation data with confirmation.
+
+Synthetic values must be labelled clearly throughout the application.
+Mode 2: Dataset Mode
+Allow the user to upload a CSV dataset.
+
+Support:
+
+   •   Dataset preview.
+   •   Column mapping.
+   •   Plant identifier selection.
+   •   Label selection.
+   •   Wavelength detection.
+   •   Dataset validation.
+   •   Missing-value analysis.
+   •   Model training.
+   •   Model comparison.
+   •   Model export.
+   •   Prediction on uploaded records.
+   •   Threshold optimization on labelled records.
+
+Support both original hyperspectral datasets and sensor-equivalent datasets.
+
+
+Mode 3: Live Rover Mode
+Receive actual spectral and GPS data from the ESP32.
+
+Support:
+
+   •   Authenticated API ingestion.
+   •   Live data updates.
+   •   Rover connection status.
+   •   Last received timestamp.
+   •   Real spectral readings.
+   •   GPS coordinates.
+   •   Sensor status.
+   •   Data validation.
+   •   Live inference when a compatible validated model is available.
+   •   Connection timeout detection.
+   •   Duplicate record detection.
+
+If hardware or a validated model is unavailable, display an appropriate status instead of
+generating fake live readings.
+
+Never mix simulated and real-world data silently.
+
+
+
+
+11. Backend Development Requirements
+Develop a modular FastAPI backend.
+
+Use proper application configuration, service classes, database models, validation
+schemas and exception handling.
+
+
+Required API Endpoints
+
+System APIs
+
+GET /api/v1/health
+
+GET /api/v1/system/status
+
+GET /api/v1/system/config
+
+Sensor Data APIs
+
+POST /api/v1/samples
+
+GET /api/v1/samples
+
+GET /api/v1/samples/{sample_id}
+
+GET /api/v1/samples/latest
+
+POST /api/v1/samples/{sample_id}/verify
+Prediction APIs
+
+POST /api/v1/predict
+
+GET /api/v1/predictions
+
+GET /api/v1/predictions/latest
+
+GET /api/v1/predictions/{prediction_id}
+
+Dashboard APIs
+
+GET /api/v1/dashboard/overview
+
+GET /api/v1/dashboard/trends
+
+GET /api/v1/dashboard/spectral-analysis
+
+GET /api/v1/dashboard/zone-summary
+
+Mapping APIs
+
+GET /api/v1/map/points
+
+GET /api/v1/map/zones
+
+GET /api/v1/map/geojson
+
+Threshold Engine APIs
+
+GET /api/v1/threshold/current
+
+GET /api/v1/threshold/history
+
+POST /api/v1/threshold/optimize
+
+POST /api/v1/threshold/validate
+
+POST /api/v1/threshold/rollback
+
+GET /api/v1/threshold/metrics
+Simulation APIs
+
+POST /api/v1/simulation/start
+
+POST /api/v1/simulation/stop
+
+POST /api/v1/simulation/generate
+
+GET /api/v1/simulation/status
+
+DELETE /api/v1/simulation/reset
+
+Dataset and Model APIs
+
+POST /api/v1/datasets/upload
+
+GET /api/v1/datasets
+
+POST /api/v1/models/train
+
+GET /api/v1/models
+
+GET /api/v1/models/metrics
+
+POST /api/v1/models/activate
+
+Rover APIs
+
+POST /api/v1/rover/heartbeat
+
+GET /api/v1/rover/status
+
+Export APIs
+
+GET /api/v1/export/samples
+
+GET /api/v1/export/predictions
+
+GET /api/v1/export/threshold-history
+
+GET /api/v1/export/geojson
+GET /api/v1/export/project-report
+
+All endpoints should return structured JSON or the appropriate downloadable file.
+
+Implement pagination, filtering, authentication where appropriate and meaningful HTTP
+error codes.
+
+Generate interactive API documentation using FastAPI Swagger UI.
+
+
+
+
+12. ESP32 Sample Payload
+Design the backend to accept a JSON payload similar to the following.
+
+{
+    "sample_id": "SAMPLE-0001",
+    "plant_id": "P001",
+    "rover_id": "ROVER-01",
+    "timestamp": "2026-12-02T10:00:00+05:30",
+    "field_id": "FIELD-01",
+    "zone_id": "ZONE-A",
+    "latitude": 13.1301,
+    "longitude": 77.5871,
+    "gps_fix": true,
+    "measurement_type": "raw_counts",
+    "spectral_data": {
+     "410": 120,
+     "435": 135,
+     "460": 150,
+     "485": 165,
+     "510": 180,
+     "535": 195,
+     "560": 220,
+     "585": 205,
+     "610": 190,
+     "645": 175,
+     "680": 160,
+     "705": 240,
+     "730": 320,
+     "760": 420,
+     "810": 510,
+     "860": 550,
+     "900": 580,
+     "940": 600
+    },
+    "sensor_gain": 16,
+    "integration_time_ms": 100,
+    "averaged_readings": 5,
+    "calibration_id": "CAL-001",
+    "data_source": "live_rover"
+}
+
+The above values and coordinates are illustrative.
+
+Do not treat this example as a verified real measurement.
+
+Use the API key through an HTTP header such as X-API-Key.
+
+Validate all incoming records before saving them or making predictions.
+
+If a GPS fix is unavailable, retain the spectral record with a missing-location flag instead of
+inventing coordinates.
+
+
+
+
+13. Database Design
+Use SQLite with SQLAlchemy.
+
+Create the following database tables with appropriate relationships and indexes.
+
+
+plants
+      •   plant_id
+      •   crop_type
+  •   field_id
+  •   zone_id
+  •   created_at
+
+
+samples
+  •   sample_id
+  •   plant_id
+  •   rover_id
+  •   timestamp
+  •   field_id
+  •   zone_id
+  •   latitude
+  •   longitude
+  •   gps_fix
+  •   spectral_data
+  •   measurement_type
+  •   sensor_gain
+  •   integration_time_ms
+  •   calibration_id
+  •   data_source
+  •   validation_status
+  •   created_at
+
+
+predictions
+  •   prediction_id
+  •   sample_id
+  •   model_id
+  •   model_version
+  •   stress_score
+  •   classification
+  •   threshold_used
+  •   threshold_version
+  •   processing_time_ms
+  •   created_at
+verified_outcomes
+  •   outcome_id
+  •   sample_id
+  •   plant_id
+  •   verified_condition
+  •   verification_method
+  •   verified_by
+  •   verification_timestamp
+  •   notes
+
+
+threshold_history
+  •   threshold_id
+  •   model_version
+  •   previous_threshold
+  •   candidate_threshold
+  •   approved_threshold
+  •   optimization_metric
+  •   training_record_count
+  •   validation_record_count
+  •   before_accuracy
+  •   after_accuracy
+  •   before_precision
+  •   after_precision
+  •   before_recall
+  •   after_recall
+  •   before_f2_score
+  •   after_f2_score
+  •   update_status
+  •   rejection_reason
+  •   timestamp
+models
+  •   model_id
+  •   model_name
+  •   model_version
+  •   model_path
+  •   preprocessing_path
+  •   feature_order
+  •   dataset_source
+  •   training_date
+  •   accuracy
+  •   precision
+  •   recall
+  •   f1_score
+  •   f2_score
+  •   active_status
+
+
+calibration_records
+  •   calibration_id
+  •   sensor_id
+  •   dark_reference
+  •   white_reference
+  •   sensor_gain
+  •   integration_time
+  •   calibration_timestamp
+
+
+rover_status
+  •   rover_id
+  •   connection_status
+  •   last_seen
+  •   firmware_version
+  •   sensor_status
+  •   gps_status
+   •   battery_voltage
+   •   data_source
+
+
+application_logs
+   •   log_id
+   •   timestamp
+   •   severity
+   •   module
+   •   message
+
+
+simulation_sessions
+   •   session_id
+   •   random_seed
+   •   configuration
+   •   started_at
+   •   stopped_at
+   •   status
+
+Create the database automatically when the application starts for the first time.
+
+Implement safe database migrations and backup functionality.
+
+Never delete real-world records during simulation reset.
+
+
+
+
+14. Spectral Data Processing Pipeline
+Implement the following processing stages.
+
+
+Stage 1: Input Validation
+Check:
+
+   •   Required spectral channels.
+   •   Numeric values.
+   •   Missing values.
+   •   Invalid negative raw counts.
+   •   Non-finite values.
+   •   Sensor saturation based on documented sensor settings.
+   •   Duplicate sample IDs.
+   •   GPS coordinate ranges.
+   •   Valid timestamps.
+   •   Compatible calibration settings.
+
+
+Stage 2: Spectral Calibration
+Implement reflectance calibration using:
+
+Reflectance = (Sample reading − Dark reference) / (White reference − Dark reference)
+
+Handle division by zero and invalid calibration denominators.
+
+Flag invalid or incompatible calibration records.
+
+Preserve raw readings separately from calibrated reflectance.
+
+Do not automatically claim raw spectral counts are calibrated reflectance.
+
+
+Stage 3: Preprocessing
+Implement:
+
+   •   Optional spectral smoothing.
+   •   Savitzky-Golay filtering where appropriate.
+   •   Standard Normal Variate normalization.
+   •   Noise handling.
+   •   Missing-data handling.
+   •   Consistent wavelength ordering.
+
+Ensure the same fitted or configured preprocessing is applied during training and
+inference.
+Stage 4: Feature Engineering
+Support:
+
+   •   All 17 sensor-equivalent spectral channels.
+   •   Selected wavelength features.
+   •   Spectral ratios.
+   •   Normalized difference indices.
+   •   Optional red-edge features.
+   •   Model-based feature importance.
+
+Avoid adding unsupported vegetation indices or using unavailable wavelengths.
+
+Fit feature selection only on training data to prevent data leakage.
+
+
+Stage 5: ML Inference
+The trained model generates a water-deficit stress score.
+
+Apply the currently approved decision threshold to classify the plant.
+
+If stress score is greater than or equal to the threshold:
+
+Water-Deficit
+
+Otherwise:
+
+Control
+
+Return the score, class, threshold version, model version and processing time.
+
+
+
+
+15. Machine Learning Model Development
+Support three primary algorithms.
+Support Vector Machine
+   •   Suitable feature scaling.
+   •   Probability or calibrated score support.
+   •   Configurable hyperparameters.
+
+
+Random Forest
+   •   Configurable number of trees.
+   •   Configurable depth.
+   •   Feature importance.
+
+
+XGBoost
+   •   Binary classification.
+   •   Configurable learning rate.
+   •   Number of estimators.
+   •   Maximum depth.
+   •   Reproducible training configuration.
+
+Evaluate all models on the same properly separated datasets.
+
+Use plant-level grouped splitting and grouped cross-validation when plant IDs are
+available.
+
+If plant IDs are unavailable, warn that plant-level leakage prevention cannot be
+guaranteed.
+
+Maintain separate data for model training, threshold optimization and final evaluation.
+
+
+Historical Phase-1 Results
+The original project documents report:
+
+   •   SVM: 81.21% accuracy.
+   •   Random Forest: 82.55% accuracy.
+   •   XGBoost: 82.81% accuracy.
+Display these as historical reported project results, not newly generated model results.
+
+Do not hardcode these values as the accuracy of the newly trained application model.
+
+
+Model Evaluation Metrics
+   •   Accuracy.
+   •   Precision.
+   •   Recall.
+   •   F1-score.
+   •   F2-score.
+   •   Confusion matrix.
+   •   ROC curve.
+   •   ROC-AUC.
+   •   Precision-recall curve.
+   •   Prediction processing time.
+   •   Feature importance.
+
+Provide model export and import with Joblib or a suitable format.
+
+Only load model artifacts from trusted local sources.
+
+Store model metadata, dataset source, preprocessing configuration, wavelength ordering
+and training results.
+
+
+
+
+16. Self-Learning Threshold Engine
+This is a core AI enhancement of the project.
+
+Implement a real, functional adaptive threshold optimization module.
+
+The engine must not merely display predetermined threshold values.
+
+
+Working Principle
+Initially, the classification threshold is set to 0.50.
+The ML model produces a water-deficit stress score for each plant.
+
+The engine periodically analyses historical spectral measurements and independently
+verified plant-stress outcomes.
+
+It evaluates different candidate decision thresholds to identify a suitable classification
+limit.
+
+The engine validates the proposed threshold before activating it.
+
+
+Example
+A tomato plant produces a stress score of 0.25.
+
+At a threshold of 0.50:
+
+The plant is classified as Control.
+
+If the plant is independently verified as water-stressed, this is a false negative.
+
+After threshold optimization, suppose the approved threshold becomes 0.10.
+
+The same score of 0.25 is then classified as Water-Deficit.
+
+This increases stress detection sensitivity, but it may also increase false-positive alerts.
+
+The value 0.10 is illustrative and not a universal threshold for tomato plants.
+
+
+Functional Algorithm
+   1. Retrieve historical samples with independently verified class labels.
+   2. Reject invalid, missing or incompatible records.
+   3. Obtain stress scores from the active trained model.
+   4. Verify sufficient sample count and representation of both classes.
+   5. Separate threshold optimization records from independent validation records,
+      respecting plant groups.
+   6. Evaluate candidate thresholds, for example from 0.05 to 0.95 in increments of 0.01.
+   7. Calculate accuracy, precision, recall, F1-score and F2-score for each candidate.
+   8. Select a candidate using a configurable optimization objective.
+   9. Prefer F2-score when reducing missed stress cases is the primary goal.
+   10. Enforce configurable minimum precision and acceptable accuracy constraints.
+   11. Evaluate the candidate on separate validation data.
+   12. Accept the threshold only when the configured validation criteria are satisfied.
+   13. Otherwise retain the existing threshold.
+   14. Save the threshold, model version, metrics, timestamp and update reason in the
+       database.
+   15. Apply the approved threshold to future predictions.
+   16. Maintain a threshold-version history and rollback option.
+
+
+Important Safety and Data Integrity Requirements
+   •   Never use the model's own prediction as verified ground truth.
+   •   Never learn automatically from unlabelled samples.
+   •   Do not update the threshold after every individual reading.
+   •   Use periodic batch-based optimization.
+   •   Retain the existing threshold when data is insufficient.
+   •   Keep thresholds associated with the specific active model version.
+   •   Require revalidation when the model changes.
+   •   Allow manual rollback.
+   •   Preserve the threshold originally used for every historical prediction.
+   •   Do not overwrite historical predictions silently.
+
+
+Self-Learning Configuration
+Provide configurable settings for:
+
+   •   Initial threshold.
+   •   Minimum labelled samples.
+   •   Minimum samples per class.
+   •   Candidate threshold range.
+   •   Candidate step size.
+   •   Optimization metric.
+   •   Minimum acceptable precision.
+   •   Minimum acceptable accuracy.
+   •   Maximum allowed threshold change.
+   •   Batch learning interval.
+   •   Automatic learning enabled or disabled.
+   •   Manual threshold optimization.
+   •   Validation requirements.
+
+Do not enable automatic threshold activation without appropriate validation checks.
+
+
+
+
+17. Historical Self-Learning Simulation
+Results
+A previous standalone software prototype reported the following results on synthetic
+spectral data.
+
+Historical records: 240
+
+Independent simulated test samples: 200
+
+Initial threshold: 0.50
+
+Learned threshold: 0.10
+
+
+Reported Performance
+       Metric             Before Learning   After Learning
+ Accuracy                 72.50%            85.50%
+ Recall                   45.00%            76.00%
+ Precision                100%              93.83%
+ F2-score                 50.56%            79.00%
+ Missed stress
+                          55                24
+ cases
+ False stress alerts      0                 5
+
+These are historical simulation results, not actual AS7265x rover measurements.
+
+Create a separate historical results section that displays these values for academic
+reference.
+The new application must calculate and display its own genuine test results dynamically.
+
+Do not force the algorithm to produce 0.10 or reproduce these accuracy values artificially.
+
+
+
+
+18. Frontend Dashboard Requirements
+Create a modern, professional, premium-quality agricultural technology dashboard.
+
+Application name:
+
+Smart Farm Intelligence
+
+Subtitle:
+
+AI-Driven Crop Stress Monitoring and Adaptive Learning
+
+The dashboard should look like a professional engineering product rather than a basic
+student Streamlit application.
+
+
+Visual Design
+Use:
+
+   •   Modern sidebar navigation.
+   •   Clean typography.
+   •   Dark and light themes.
+   •   Agricultural green accents.
+   •   Neutral backgrounds.
+   •   Consistent spacing.
+   •   Professional metric cards.
+   •   Rounded components.
+   •   Clear status indicators.
+   •   Interactive charts.
+   •   Responsive layouts.
+   •   Readable tables.
+   •   Minimal unnecessary animations.
+Use green for Control predictions, red for Water-Deficit predictions, amber for warnings
+and neutral gray for unavailable data.
+
+Do not use excessive gradients or distracting visual effects.
+
+The dashboard must show the active operating mode prominently.
+
+
+
+
+19. Frontend Pages
+Develop all of the following pages.
+
+
+Page 1: Overview
+Display:
+
+    •      Total spectral samples.
+    •      Unique plants scanned.
+    •      Control plant count.
+    •      Water-Deficit plant count.
+    •      Stress percentage.
+    •      Current decision threshold.
+    •      Active ML model.
+    •      Latest sample timestamp.
+    •      Rover connection status.
+    •      Average processing time.
+
+Charts:
+
+    •      Crop health distribution.
+    •      Stress detection trends over time.
+    •      Zone-wise stress distribution.
+    •      Latest predictions.
+    •      Small crop-stress map.
+    •      Recent threshold update.
+
+Filters:
+   •   Date range.
+   •   Field.
+   •   Zone.
+   •   Data source.
+   •   Prediction class.
+
+All metrics must come from actual database records.
+
+Clearly distinguish unique plants from repeated sample counts.
+
+
+Page 2: Live Monitoring
+Display:
+
+   •   Latest spectral data.
+   •   Live stress score.
+   •   Current threshold.
+   •   Predicted crop condition.
+   •   Sample ID.
+   •   Plant ID.
+   •   Timestamp.
+   •   GPS coordinates.
+   •   Sensor status.
+   •   Rover status.
+   •   Processing time.
+
+Support configurable automatic refreshing.
+
+Provide connection-loss messages and last-updated timestamps.
+
+Do not claim real-time hardware connectivity when running in simulation mode.
+
+
+Page 3: Spectral Analysis
+Display an interactive spectral response chart covering all 18 AS7265x wavelength
+channels.
+
+Include:
+   •   Wavelength on the X-axis.
+   •   Raw counts or reflectance on the Y-axis, clearly labelled.
+   •   Individual plant spectrum.
+   •   Multiple spectrum comparison.
+   •   Control versus Water-Deficit average spectrum.
+   •   Selected wavelength features.
+   •   Raw versus calibrated readings.
+   •   Preprocessing comparison.
+   •   Feature importance.
+
+Provide sample selection and CSV export.
+
+Do not mix different measurement units on a single axis without appropriate handling.
+
+
+Page 4: Crop-Stress Predictions
+Display a searchable, filterable prediction table.
+
+Columns:
+
+   •   Sample ID.
+   •   Plant ID.
+   •   Timestamp.
+   •   Field.
+   •   Zone.
+   •   Stress score.
+   •   Applied threshold.
+   •   Predicted condition.
+   •   Verified condition.
+   •   Model version.
+   •   Data source.
+   •   Processing time.
+
+Include:
+
+   •   Individual prediction details.
+   •   Stress-score gauge.
+   •   Threshold marker.
+   •   Prediction explanation when supported.
+   •   Manual verified-outcome entry.
+   •   Verification method and notes.
+   •   Prediction history.
+   •   CSV export.
+
+
+Page 5: GPS Crop-Stress Mapping
+Create an interactive Folium map.
+
+Features:
+
+   •   Green markers for Control.
+   •   Red markers for Water-Deficit.
+   •   Gray markers or separate list for unclassified records.
+   •   Marker clustering.
+   •   GPS coordinates.
+   •   Sampling point tooltips.
+   •   Plant ID.
+   •   Stress score.
+   •   Applied threshold.
+   •   Prediction timestamp.
+   •   Field and zone filters.
+   •   Map zoom controls.
+   •   GPS path or sampling route based on valid sequential coordinates.
+   •   Stress density heatmap.
+   •   GeoJSON export.
+
+Include map layer controls and a clear legend.
+
+If real coordinates are unavailable, provide a separate simulated field layout or zone grid.
+
+Do not invent GPS locations for actual records.
+
+Support offline zone-based visualization when online map tiles are unavailable.
+
+The heatmap should represent sampled stress observations, not imply validated
+continuous crop-stress predictions across unsampled areas.
+Page 6: Self-Learning Threshold Engine
+This must be a major dashboard section.
+
+Display:
+
+   •   Current threshold.
+   •   Initial threshold.
+   •   Previous threshold.
+   •   Latest optimization date.
+   •   Number of verified historical records.
+   •   Number of eligible learning records.
+   •   Last update status.
+   •   Optimization metric.
+   •   Active model version.
+   •   Automatic learning status.
+
+Interactive features:
+
+   •   Run threshold optimization.
+   •   Configure learning parameters.
+   •   Enable or disable scheduled batch learning.
+   •   Preview candidate threshold.
+   •   Validate candidate threshold.
+   •   Apply an approved threshold.
+   •   Roll back to a previous threshold.
+
+Charts:
+
+   •   Threshold history over time.
+   •   Candidate threshold versus F2-score.
+   •   Threshold versus precision.
+   •   Threshold versus recall.
+   •   Before-and-after accuracy.
+   •   Before-and-after recall.
+   •   Before-and-after confusion matrices.
+
+Provide a threshold simulator with a slider.
+The simulator should demonstrate how classification changes as a threshold changes,
+without automatically modifying the active production threshold.
+
+Show a learning-history table with:
+
+   •   Date.
+   •   Previous threshold.
+   •   Proposed threshold.
+   •   Approved threshold.
+   •   Sample count.
+   •   Before metrics.
+   •   After metrics.
+   •   Update status.
+   •   Validation reason.
+
+Include the historical simulation results as a clearly separate reference section.
+
+
+Page 7: ML Model Evaluation
+Display:
+
+   •   SVM results.
+   •   Random Forest results.
+   •   XGBoost results.
+   •   Current active model.
+   •   Model version.
+   •   Training dataset source.
+   •   Training date.
+   •   Plant-level validation status.
+
+Charts:
+
+   •   Model accuracy comparison.
+   •   Precision comparison.
+   •   Recall comparison.
+   •   F1-score comparison.
+   •   F2-score comparison.
+   •   Confusion matrices.
+   •     ROC curves.
+   •     Precision-recall curves.
+   •     Feature importance.
+
+Allow:
+
+   •     Upload dataset.
+   •     Train models.
+   •     Compare models.
+   •     View training progress.
+   •     Activate a validated model.
+   •     Export trained model.
+   •     View training configuration.
+
+Clearly separate historical Phase-1 results from current application training results.
+
+
+Page 8: Explainable AI
+Implement SHAP-based analysis when supported by the active model.
+
+Show:
+
+   •     Global feature importance.
+   •     Important wavelengths.
+   •     Individual prediction explanation.
+   •     Positive and negative feature contributions.
+
+For XGBoost and Random Forest, use appropriate tree explainers where compatible.
+
+If SHAP is unavailable or the model is incompatible, show a clear message and supported
+feature-importance alternatives.
+
+Do not generate fabricated explanations.
+
+This module is an optional enhancement, but implement it if feasible without destabilizing
+the core application.
+Page 9: Rover Status
+Display:
+
+   •   Rover identifier.
+   •   ESP32 connectivity.
+   •   Last heartbeat.
+   •   Wi-Fi communication status.
+   •   Sensor connectivity.
+   •   GPS fix status.
+   •   Battery voltage if actually reported.
+   •   Firmware version.
+   •   Last received sample.
+   •   Data ingestion status.
+
+Include:
+
+   •   API connection instructions.
+   •   Sample JSON payload.
+   •   Backend API address.
+   •   Connection test.
+   •   Error logs.
+
+If motor controls are included, isolate them from simulation and prediction services and
+disable them by default.
+
+
+Page 10: Historical Records and Reports
+Display:
+
+   •   Complete sample history.
+   •   Prediction history.
+   •   Verified plant outcomes.
+   •   Threshold update history.
+   •   Model training history.
+   •   Data source filters.
+
+Provide export functionality:
+   •   CSV.
+   •   JSON.
+   •   GeoJSON.
+   •   Downloadable project results report.
+
+Reports must include:
+
+   •   Project title.
+   •   Date range.
+   •   Data source.
+   •   Number of records.
+   •   Classification distribution.
+   •   Model performance.
+   •   Threshold changes.
+   •   Important observations.
+   •   Limitations.
+
+
+Page 11: Simulation Lab
+Provide a dedicated simulation and testing environment.
+
+Features:
+
+   •   Generate 1, 10, 50, 100 or custom number of samples.
+   •   Configure synthetic stress percentage.
+   •   Configure field dimensions.
+   •   Configure number of zones.
+   •   Set simulation interval.
+   •   Set random seed.
+   •   Simulate sensor noise.
+   •   Simulate missing spectral channels.
+   •   Simulate GPS failure.
+   •   Simulate invalid sensor values.
+   •   Simulate rover disconnection.
+   •   Start and stop automatic simulation.
+   •   Clear simulation records with confirmation.
+Allow the generated samples to flow through the actual backend, database, prediction
+engine and mapping modules.
+
+This page must be useful for demonstrating the complete system before hardware
+integration.
+
+
+Page 12: Settings
+Allow:
+
+   •     Operating mode selection.
+   •     API URL configuration.
+   •     API-key configuration.
+   •     Default field configuration.
+   •     Model selection.
+   •     Threshold-engine parameters.
+   •     Chart preferences.
+   •     Refresh interval.
+   •     Export preferences.
+   •     Theme selection.
+
+Protect secrets and never display API keys in logs.
+
+
+
+
+20. Crop-Stress Mapping Requirements
+The system must support both GPS-based and zone-based crop monitoring.
+
+Create configurable fields and zones, for example:
+
+   •     Zone A
+   •     Zone B
+   •     Zone C
+   •     Zone D
+
+For every zone, calculate:
+   •   Number of samples.
+   •   Number of unique plants.
+   •   Control predictions.
+   •   Water-Deficit predictions.
+   •   Stress percentage.
+   •   Average stress score.
+   •   Most recent measurement.
+   •   Data source.
+
+Support an interactive field grid for offline demonstration.
+
+Use actual valid GPS coordinates in live mode.
+
+Provide a stress-map legend.
+
+Allow exporting the mapping data for future analysis.
+
+GPS accuracy may not support individual plant positioning when plants are closely
+spaced. Support manually assigned plant IDs and zone IDs rather than claiming unrealistic
+GPS precision.
+
+
+
+
+21. Functional Requirements
+The completed application must satisfy the following functional requirements.
+
+FR1: Support remote rover movement integration.
+
+FR2: Receive spectral measurements.
+
+FR3: Validate incoming sensor data.
+
+FR4: Perform spectral calibration.
+
+FR5: Preprocess spectral data.
+
+FR6: Extract relevant wavelength features.
+
+FR7: Classify crop stress using a trained ML model.
+FR8: Store samples and predictions.
+
+FR9: Receive GPS information.
+
+FR10: Generate location-based crop-stress maps.
+
+FR11: Display crop-stress results through the dashboard.
+
+FR12: Support historical data analysis and export.
+
+FR13: Store independently verified plant conditions.
+
+FR14: Automatically optimize classification thresholds.
+
+FR15: Validate, persist and roll back threshold updates.
+
+FR16: Display threshold-learning history.
+
+FR17: Support simulation without physical hardware.
+
+FR18: Support dataset upload and model training.
+
+FR19: Support authenticated ESP32 data ingestion.
+
+FR20: Provide model evaluation and comparison.
+
+
+
+
+22. Non-Functional Requirements
+Accuracy
+The system should provide reliable crop-stress predictions based on spectral data.
+
+Academic design targets:
+
+   •   At least 80% on the original dataset where supported by evaluation.
+   •   At least 75% on sensor-equivalent features.
+
+These are targets, not guaranteed results.
+Performance
+Process incoming measurements and generate predictions within a reasonable time.
+
+Measure actual response time and inference time.
+
+Target ordinary local single-sample processing within approximately two seconds,
+excluding hardware acquisition and long-running model training.
+
+
+Reliability
+Maintain consistent processing and stable application operation.
+
+Target at least 95% successful processing of valid records during defined software stress
+tests.
+
+
+Adaptability
+Optimize decision thresholds using validated historical observations while maintaining
+acceptable classification performance.
+
+
+Cost-Effectiveness
+Use affordable hardware and open-source software.
+
+
+Usability
+Provide a clear and understandable dashboard.
+
+
+Security
+Use authenticated data ingestion, input validation, protected configuration and
+appropriate API access controls.
+
+
+Maintainability
+Use modular, documented and reusable source code.
+Scalability
+Support increasing numbers of samples and plant records with pagination and efficient
+database queries.
+
+
+Data Integrity
+Prevent duplicate records, invalid data ingestion and accidental mixing of real and
+simulated data.
+
+
+Availability
+The frontend and backend should recover gracefully from temporary connection failures.
+
+
+
+
+23. Software Test Scenarios
+Implement automated tests using Pytest.
+
+
+Existing Project Test Scenarios
+TS1 – Software Execution
+
+Verify that all Python modules execute successfully.
+
+TS2 – Spectral Data Preprocessing
+
+Verify spectral calibration, preprocessing and feature extraction.
+
+TS3 – ML Model Evaluation
+
+Evaluate SVM, Random Forest and XGBoost on appropriate datasets.
+
+TS4 – ESP32 Functionality
+
+Validate firmware integration interfaces. Actual ESP32 testing requires physical hardware.
+TS5 – Rover Movement
+
+Validate the motor-control interface. Physical movement remains a hardware test.
+
+TS6 – Motor Driver Operation
+
+Physical L298N motor operation requires hardware testing.
+
+TS7 – Spectral Sensor Integration
+
+Validate the expected AS7265x payload and sensor interface. Physical sensor testing
+remains pending until hardware is connected.
+
+TS8 – Crop-Stress Prediction
+
+Verify that spectral input is processed and classified correctly.
+
+TS9 – Stress Mapping and Visualization
+
+Verify predictions are associated with correct GPS locations or zones.
+
+
+Self-Learning Threshold Engine Test Scenarios
+TS10 – Historical Data Collection
+
+Verify that historical spectral measurements and validated plant conditions are stored and
+retrieved correctly.
+
+TS11 – Self-Learning Threshold Engine
+
+Verify that the engine evaluates candidate thresholds and automatically selects a suitable
+threshold.
+
+TS12 – Adaptive Threshold Validation
+
+Verify that candidate thresholds satisfy defined performance criteria using separate
+validation data.
+
+TS13 – Invalid Data Handling
+
+Verify that invalid and insufficient data are rejected and the previous threshold is retained.
+TS14 – Threshold Persistence
+
+Verify that approved thresholds survive application restart and are correctly applied to
+subsequent predictions.
+
+
+Additional Application Test Scenarios
+TS15 – API Authentication
+
+TS16 – Duplicate Sample Detection
+
+TS17 – Missing GPS Handling
+
+TS18 – Database Persistence
+
+TS19 – Dashboard Data Synchronization
+
+TS20 – CSV Export
+
+TS21 – Simulation Start and Stop
+
+TS22 – Data Source Separation
+
+TS23 – Model Import and Export
+
+TS24 – Threshold Rollback
+
+TS25 – Model Version Compatibility
+
+TS26 – Calibration Error Handling
+
+TS27 – API Error Responses
+
+TS28 – Invalid Dataset Upload
+
+TS29 – Frontend Connection Failure
+
+TS30 – End-to-End Simulated Workflow
+
+Generate a test-results report showing:
+
+   •   Test ID.
+   •   Test description.
+   •   Expected result.
+   •   Actual observed result.
+   •   Execution time.
+   •   Pass or fail status.
+   •   Error details when applicable.
+
+Do not mark unexecuted tests as passed.
+
+Hardware-dependent tests must remain pending or skipped until actual hardware is
+available.
+
+
+
+
+24. Project Folder Structure
+Create a clean and maintainable project structure similar to:
+
+Smart_Farm_Intelligence/
+│
+├── backend/
+│ ├── main.py
+│ ├── config.py
+│ ├── database.py
+│ ├── security.py
+│ ├── models/
+│ ├── schemas/
+│ ├── routers/
+│ │ ├── samples.py
+│ │ ├── predictions.py
+│ │ ├── dashboard.py
+│ │ ├── mapping.py
+│ │ ├── thresholds.py
+│ │ ├── simulation.py
+│ │ ├── datasets.py
+│ │ ├── models.py
+│ │ └── rover.py
+│ └── services/
+│   ├── calibration.py
+│   ├── preprocessing.py
+│   ├── feature_selection.py
+│   ├── prediction.py
+│   ├── threshold_engine.py
+│   ├── model_training.py
+│   ├── simulator.py
+│ ├── mapping.py
+│ └── reporting.py
+│
+├── frontend/
+│ ├── app.py
+│ ├── api_client.py
+│ ├── components/
+│ ├── assets/
+│ │ ├── styles.css
+│ │ └── logo.svg
+│ └── pages/
+│ ├── overview.py
+│ ├── live_monitoring.py
+│   ├── spectral_analysis.py
+│   ├── predictions.py
+│   ├── stress_map.py
+│   ├── self_learning.py
+│   ├── model_evaluation.py
+│   ├── explainable_ai.py
+│   ├── rover_status.py
+│ ├── history_reports.py
+│ ├── simulation_lab.py
+│ └── settings.py
+│
+├── ml/
+│ ├── train.py
+│ ├── evaluate.py
+│ ├── resample_spectra.py
+│ ├── feature_engineering.py
+│ └── model_registry.py
+│
+├── models/
+│ ├── artifacts/
+│ └── metadata/
+│
+├── data/
+│ ├── raw/
+│ ├── processed/
+│ ├── simulated/
+│ ├── calibration/
+│ └── farm_database.db
+│
+├── firmware/
+│ ├── README.md
+│ └── examples/
+│
+├── tests/
+│ ├── test_api.py
+│ ├── test_database.py
+│ ├── test_preprocessing.py
+│ ├── test_prediction.py
+│ ├── test_threshold_engine.py
+│ ├── test_simulation.py
+│ └── test_end_to_end.py
+│
+├── docs/
+│ ├── PROJECT_REPORT.md
+│ ├── ARCHITECTURE.md
+│ ├── API_DOCUMENTATION.md
+│ ├── DATABASE_DESIGN.md
+│ ├── HARDWARE_INTEGRATION.md
+│ ├── TEST_REPORT.md
+│ └── USER_MANUAL.md
+│
+├── scripts/
+│ ├── setup.py
+│ ├── seed_demo_data.py
+│ └── run_tests.py
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── README.md
+├── setup.bat
+├── start.bat
+├── setup.sh
+└── start.sh
+
+Adjust the structure when necessary for maintainability, but retain clear separation
+between frontend, backend, machine learning, data, firmware and testing.
+
+
+
+
+25. Security Requirements
+Implement:
+
+   •   API-key authentication for ESP32 ingestion.
+   •   Environment-variable-based secret configuration.
+   •   Input validation.
+   •   Appropriate file upload limits.
+   •   Safe dataset parsing.
+   •   Database access through parameterized queries or ORM.
+   •   Restricted administrative endpoints.
+   •   Protected threshold activation and rollback.
+   •   Safe handling of exported files.
+   •   Logging without exposing secrets.
+   •   Configurable CORS restrictions.
+
+Use a local-first deployment.
+
+Do not expose the backend publicly by default.
+Document that HTTP API-key communication is suitable only within an appropriately
+protected local network for the initial prototype; stronger transport security is required for
+remote deployment.
+
+
+
+
+26. Hardware Integration Preparation
+Although the physical sensor is not currently available, prepare the application for future
+ESP32 integration.
+
+Create documentation containing:
+
+   •   Expected AS7265x channel format.
+   •   GPS payload format.
+   •   HTTP POST example.
+   •   API-key usage.
+   •   ESP32-to-laptop network configuration.
+   •   Backend port information.
+   •   Heartbeat mechanism.
+   •   Retry logic.
+   •   Local buffering requirements.
+   •   Connection failure handling.
+   •   Duplicate transmission handling.
+
+Provide an example ESP32 data-transmission sketch or firmware module.
+
+Do not claim that the example firmware has been tested on physical hardware.
+
+The eventual firmware should acquire sensor measurements only when appropriate,
+ideally when the rover is stationary for consistent spectral acquisition.
+
+Preserve the existing motor-control configuration.
+27. Academic Documentation
+Generate a complete technical project report in Markdown covering:
+
+   1. Abstract.
+   2. Introduction.
+   3. Problem statement.
+   4. Project objectives.
+   5. Existing system and limitations.
+   6. Proposed system.
+   7. Literature and technical background.
+   8. Hardware architecture.
+   9. Software architecture.
+   10. Data flow diagram.
+   11. Database design.
+   12. Machine learning methodology.
+   13. Self-Learning Threshold Engine methodology.
+   14. GPS-based crop-stress mapping.
+   15. Frontend implementation.
+   16. Backend implementation.
+   17. API documentation.
+   18. Functional requirements.
+   19. Non-functional requirements.
+   20. Test scenarios.
+   21. Actual executed software test results.
+   22. Simulation results.
+   23. Limitations.
+   24. Hardware integration requirements.
+   25. Conclusion.
+   26. Future work.
+
+Clearly identify which sections describe completed implementation, simulated validation
+and planned hardware work.
+
+Generate a separate user manual with screenshots where the actual running application
+can be captured.
+28. Installation and Execution
+Provide simple installation instructions for Windows and other supported operating
+systems.
+
+Create setup scripts that:
+
+   1. Create a Python virtual environment.
+   2. Install compatible dependencies.
+   3. Initialize the database.
+   4. Create the default configuration.
+   5. Generate a reproducible demonstration dataset.
+   6. Train a demonstration model when needed.
+   7. Seed the dashboard with clearly identified simulated records.
+
+Create startup scripts that launch:
+
+Backend:
+
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+Frontend:
+
+python -m streamlit run frontend/app.py --server.port 8501
+
+Adjust commands and import paths to match the actual implementation.
+
+Default addresses:
+
+   •   Frontend: http://localhost:8501
+   •   Backend: http://localhost:8000
+   •   API Documentation: http://localhost:8000/docs
+
+Provide a single convenient start.bat file for Windows.
+
+Handle port conflicts gracefully.
+
+Document how to configure the backend to receive ESP32 requests over the local network
+when hardware is available.
+29. Implementation Phases
+Complete development in this order.
+
+
+Phase 1 – Project Foundation
+   •   Create project structure.
+   •   Configure dependencies.
+   •   Initialize database.
+   •   Implement application configuration.
+   •   Implement logging and security.
+   •   Create base backend API.
+
+
+Phase 2 – Data and ML Backend
+   •   Implement spectral validation.
+   •   Implement calibration.
+   •   Implement preprocessing.
+   •   Implement feature engineering.
+   •   Implement synthetic dataset generation.
+   •   Implement model training and inference.
+   •   Implement model registry.
+
+
+Phase 3 – Adaptive AI
+   •   Implement historical verified-outcome storage.
+   •   Implement threshold optimization.
+   •   Implement independent threshold validation.
+   •   Implement persistence and rollback.
+   •   Implement scheduled batch learning.
+   •   Implement automated threshold tests.
+
+
+Phase 4 – Dashboard Frontend
+   •   Create professional layout.
+  •   Create navigation.
+  •   Implement overview.
+  •   Implement live monitoring.
+  •   Implement spectral analysis.
+  •   Implement predictions.
+  •   Implement model evaluation.
+  •   Implement self-learning dashboard.
+  •   Implement historical records.
+
+
+Phase 5 – Mapping
+  •   Implement GPS data validation.
+  •   Implement interactive Folium map.
+  •   Implement zone-based field visualization.
+  •   Implement marker filtering.
+  •   Implement GeoJSON export.
+  •   Implement zone statistics.
+
+
+Phase 6 – Simulation and Integration
+  •   Implement simulation control.
+  •   Connect frontend to backend.
+  •   Generate sample records.
+  •   Execute the entire simulated workflow.
+  •   Validate that dashboard values update dynamically.
+
+
+Phase 7 – Testing and Documentation
+  •   Execute automated tests.
+  •   Fix identified errors.
+  •   Validate API endpoints.
+  •   Test database persistence.
+  •   Test dashboard interactions.
+  •   Generate actual test report.
+  •   Complete project documentation.
+30. Final Acceptance Criteria
+Consider the software project complete only when:
+
+   •   The backend starts successfully.
+   •   The frontend starts successfully.
+   •   The database is initialized automatically.
+   •   All dashboard pages are functional.
+   •   The frontend retrieves real application data through the backend API.
+   •   Simulation generates valid spectral samples.
+   •   Incoming samples are validated and stored.
+   •   A demonstration model generates actual computed predictions.
+   •   The Self-Learning Threshold Engine performs actual optimization.
+   •   Threshold updates are validated, persisted and applied correctly.
+   •   Invalid threshold updates are rejected.
+   •   Historical records survive application restart.
+   •   GPS and zone-based crop-stress mapping work.
+   •   Charts update from database-backed results.
+   •   Dataset uploading and model training work.
+   •   CSV and GeoJSON exports work.
+   •   Error handling is implemented.
+   •   Hardware status is represented accurately.
+   •   Simulation and actual hardware records are clearly separated.
+   •   Automated software tests are executed.
+   •   Unresolved issues are documented.
+   •   Installation and execution instructions are provided.
+
+Do not consider a static dashboard with hardcoded values a completed implementation.
+
+
+
+
+31. Expected Final Deliverables
+Provide:
+   1. Complete runnable frontend source code.
+   2. Complete runnable backend source code.
+   3. SQLite database and database initialization logic.
+   4. Spectral processing pipeline.
+   5. Machine learning training and inference pipeline.
+   6. Functional Self-Learning Threshold Engine.
+   7. Interactive crop-stress mapping.
+   8. Synthetic data generation system.
+   9. Dataset upload and model training functionality.
+   10. ESP32 integration-ready API.
+   11. Example hardware communication firmware.
+   12. Automated software tests.
+   13. Actual software test execution report.
+   14. Project architecture diagrams.
+   15. Complete academic technical report.
+   16. API documentation.
+   17. User manual.
+   18. Setup and startup scripts.
+   19. Requirements file.
+   20. Final implementation summary with completed, simulated and pending work.
+
+
+
+
+32. Final Instructions to Antigravity
+Start implementing the project now.
+
+Do not stop after providing an architecture plan.
+
+Create the files directly in the workspace.
+
+Implement the backend first, followed by the frontend and complete integration.
+
+Use actual computed values rather than hardcoded dashboard statistics.
+
+Make reasonable technical decisions where necessary and document them.
+
+Run the software, inspect errors, execute tests and fix issues.
+When the application is running, inspect the dashboard visually and improve its design,
+responsiveness and readability.
+
+Prioritize the working core system over unnecessary visual effects or optional features.
+
+Never fabricate model accuracy, test results, real sensor readings, GPS locations or
+hardware connection status.
+
+If the original tomato dataset or trained model is unavailable, develop the application using
+a clearly labelled synthetic dataset and demonstration classifier, while maintaining
+compatibility with the future actual model.
+
+Maintain a DEVELOPMENT_PROGRESS.md file and update it after completing each
+implementation phase.
+
+At the end, provide the exact commands to run the project, the application URL, the test
+results, the completed features and the remaining real-world hardware integration tasks.
+
+The final application should be suitable for a professional engineering major project
+demonstration and capable of future integration with the physical spectral sensing rover.
+
+Begin full project implementation.
+

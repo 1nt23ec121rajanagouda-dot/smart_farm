@@ -1,0 +1,70 @@
+[
+  {
+    "check": "Overview",
+    "observed": "Seed metrics and zone chart rendered"
+  },
+  {
+    "check": "Live Monitoring",
+    "observed": "Rendered Auto-refresh"
+  },
+  {
+    "check": "Spectral Analysis",
+    "observed": "Rendered Mean spectrum by predicted condition"
+  },
+  {
+    "check": "Crop-Stress Predictions",
+    "observed": "Rendered Inspect prediction"
+  },
+  {
+    "check": "GPS Crop-Stress Mapping",
+    "observed": "Rendered Offline field zones"
+  },
+  {
+    "check": "Map zoom",
+    "observed": "Leaflet control activated"
+  },
+  {
+    "check": "Self-Learning Threshold Engine",
+    "observed": "Rendered Run optimization"
+  },
+  {
+    "check": "Learning workflow",
+    "observed": "Generated candidate and rendered independent validation matrices"
+  },
+  {
+    "check": "ML Model Evaluation",
+    "observed": "Rendered Model version"
+  },
+  {
+    "check": "Dataset workspace",
+    "observed": "Uploaded labelled CSV and trained three models"
+  },
+  {
+    "check": "Explainable AI",
+    "observed": "Rendered Individual prediction"
+  },
+  {
+    "check": "Rover Status",
+    "observed": "Rendered Test backend connection"
+  },
+  {
+    "check": "Historical Records and Reports",
+    "observed": "Rendered Prepare samples export"
+  },
+  {
+    "check": "CSV download",
+    "observed": "Browser received samples.csv"
+  },
+  {
+    "check": "Simulation Lab",
+    "observed": "Rendered Generate samples"
+  },
+  {
+    "check": "Settings",
+    "observed": "Rendered Save preferences"
+  },
+  {
+    "check": "Mobile viewport",
+    "observed": "390 px wide; no horizontal page overflow"
+  }
+]

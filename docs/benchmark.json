@@ -1,0 +1,54 @@
+{
+  "requests": 100,
+  "stored": 100,
+  "median_http_ms": 5.483565999952589,
+  "p95_http_ms": 8.240970100041523,
+  "maximum_http_ms": 13.251980999939406,
+  "software_repeat_score_range": 0.0,
+  "repeats": 20,
+  "learning": {
+    "data_source": "simulation",
+    "seed": 778,
+    "stress_proportion": 0.68,
+    "initial": 0.5,
+    "candidate": 0.19,
+    "optimization_records": 200,
+    "validation_records": 200,
+    "status": "approved",
+    "reason": "Independent holdout improved and passed constraints",
+    "before": {
+      "accuracy": 0.785,
+      "precision": 0.911504424778761,
+      "recall": 0.7573529411764706,
+      "f1": 0.8273092369477911,
+      "f2": 0.7838660578386606,
+      "confusion": [
+        [
+          54,
+          10
+        ],
+        [
+          33,
+          103
+        ]
+      ]
+    },
+    "after": {
+      "accuracy": 0.79,
+      "precision": 0.7865853658536586,
+      "recall": 0.9485294117647058,
+      "f1": 0.86,
+      "f2": 0.9110169491525424,
+      "confusion": [
+        [
+          29,
+          35
+        ],
+        [
+          7,
+          129
+        ]
+      ]
+    }
+  }
+}

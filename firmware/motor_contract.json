@@ -1,0 +1,1 @@
+{"enabled":false,"control_host":"http://192.168.4.1","ssid":"WiFi_RC_Car-7630","pins":{"IN1":25,"IN2":26,"IN3":27,"IN4":14},"default_pwm":150,"max_pwm":255,"command_timeout_ms":700,"repeat_ms":200,"directions":["forward","reverse","left","right","forward_left","forward_right","reverse_left","reverse_right"],"stop":true,"speed_adjustment":true}
